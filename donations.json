@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-10T02:19:25.915Z",
-  "totalUSD": 0.06,
-  "formattedTotal": "$0.06",
+  "updatedAt": "2026-12-10T21:55:17.437Z",
+  "totalUSD": 0,
+  "formattedTotal": "$0.00",
   "breakdown": {
     "btc": {
       "balance": 0,
@@ -19,9 +19,9 @@
       "usd": 0
     },
     "bep20": {
-      "bnb": 0.000084130811287704,
+      "bnb": 0,
       "bnbPriceUSD": 750,
-      "bnbUSD": 0.0631,
+      "bnbUSD": 0,
       "usdt": 0,
       "usdtUSD": 0
     }
