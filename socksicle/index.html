@@ -4,26 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Socksicle: proxy client for Windows and Linux</title>
-<meta name="description" content="A desktop proxy client for Windows and Linux. Six protocols, sing-box and Xray, TwinSock encrypted node exchange and a Material 3 interface.">
-<meta name="theme-color" content="#12131b">
+<meta name="description" content="A desktop proxy client for Windows and Linux. Ten protocols, sing-box and Xray, TwinSock encrypted node exchange and a Material 3 interface.">
+<meta name="theme-color" content="#090d0b">
 <link rel="canonical" href="https://iwtsd.online/socksicle/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="keywords" content="самый красивый прокси клиент для пк, лучший vless клиент для windows и linux, клиент sing-box с графическим интерфейсом material 3, быстрый hysteria 2 клиент для компьютера, замена v2rayn и nekoray с красивым дизайном, красивый клиент shadowsocks vmess trojan для пк, бесплатный прокси клиент без рекламы, клиент с поддержкой системного tun режима, прокси клиент tuic v5 и xray, безопасный обмен серверами twinsock, most beautiful proxy client for pc, best vless client windows linux, modern sing-box desktop gui material 3, fast hysteria 2 pc client">
 <meta property="og:title" content="Socksicle: proxy client for Windows and Linux">
-<meta property="og:description" content="Six protocols, dual engine orchestration, TwinSock encrypted sharing in one Material 3 window.">
+<meta property="og:description" content="Ten protocols, dual engine orchestration, TwinSock encrypted sharing in one Material 3 window.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iwtsd.online/socksicle/">
 <meta property="og:site_name" content="Socksicle">
-<meta property="og:image" content="https://iwtsd.online/socksicle/assets/main.png">
+<meta property="og:image" content="https://iwtsd.online/socksicle/assets/home-green.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Socksicle: proxy client for Windows and Linux">
-<meta name="twitter:description" content="Six protocols, dual engine orchestration, TwinSock encrypted sharing in one Material 3 window.">
-<meta name="twitter:image" content="https://iwtsd.online/socksicle/assets/main.png">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<meta name="twitter:description" content="Ten protocols, dual engine orchestration, TwinSock encrypted sharing in one Material 3 window.">
+<meta name="twitter:image" content="https://iwtsd.online/socksicle/assets/home-green.png">
+<link rel="icon" href="assets/socksicle.svg" type="image/svg+xml">
+<link rel="preload" href="assets/GolosText.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css?v=downloads">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,7 +58,7 @@
         "name": "iwtsd"
       },
       "featureList": [
-        "Shadowsocks, VLESS, VMess, Hysteria 2, Trojan, TUIC",
+        "Shadowsocks, VLESS, VMess, Hysteria 2, Trojan, TUIC, AnyTLS, SOCKS, HTTP/HTTPS, SSH",
         "System TUN and Local SOCKS5 routing",
         "sing-box and Xray dual-engine orchestration",
         "Real-time TCP/QUIC handshake latency probing",
@@ -93,7 +91,7 @@
           "name": "Do I have to install sing-box or Xray separately?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Release builds bundle sing-box and wintun driver out-of-the-box. Xray is optional for specialized protocols like XHTTP."
+            "text": "Standard builds include both engines. Without-Xray includes only sing-box. Coreless requires you to supply the engines in bin/ or on your PATH. VLESS XHTTP requires Xray."
           }
         },
         {
@@ -167,32 +165,24 @@
 <header class="appbar" id="appbar">
   <div class="appbar__inner">
     <a class="brand" href="#top" aria-label="Socksicle home">
-      <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="30" height="30">
+      <img class="brand__mark" src="assets/socksicle.svg" alt="" width="30" height="30">
       <span class="brand__name">Socksicle</span>
     </a>
 
     <nav class="nav" id="nav" aria-label="Primary">
       <a href="#protocols" data-i18n="nav.protocols">Protocols</a>
-      <a href="#screens" data-i18n="nav.screens">Screens</a>
       <a href="#install" data-i18n="nav.install">Install</a>
       <a href="#download" data-i18n="nav.download">Download</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
-      <a href="#donate" data-i18n="nav.donate">Donate</a>
-      <a href="https://github.com/Socksicle/desktop" target="_blank" rel="noopener">GitHub<svg class="i i--14" aria-hidden="true"><use href="#i-external"/></svg></a>
     </nav>
 
     <div class="appbar__actions">
       <!-- Language switcher -->
       <div class="lang-switch" data-lang="en" role="group" aria-label="Language selector">
-        <span class="lang-switch__slider" aria-hidden="true"></span>
         <button class="lang-switch__btn" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
         <button class="lang-switch__btn" type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
       </div>
 
-      <a class="icon-btn github-btn" href="https://github.com/Socksicle/desktop" target="_blank" rel="noopener" aria-label="Socksicle on GitHub">
-        <svg class="i i--20" aria-hidden="true"><use href="#i-github"/></svg>
-      </a>
-      <a class="btn btn--filled btn--sm" href="#install" data-i18n="nav.btn_install">Install</a>
       <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
         <svg class="i i--22" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
@@ -203,45 +193,66 @@
 <main id="main">
   <a id="top"></a>
 
-  <section class="hero">
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <h1 data-i18n-html="hero.title">A proxy client for <span class="accent">Windows and Linux.</span></h1>
-        <p class="lede" data-i18n="hero.lede">
-          Desktop GUI built on PySide6 with native Material 3. Supports Shadowsocks, VLESS, VMess, Hysteria 2, TUIC and system TUN. Connects directly to your own nodes without accounts or third-party servers.
-        </p>
-        <div class="hero__cta">
-          <a class="btn btn--filled btn--lg" href="#install">
-            <svg class="i i--20" aria-hidden="true"><use href="#i-terminal"/></svg>
-            <span data-i18n="hero.cta_install">Terminal Install</span>
-          </a>
-          <a class="btn btn--outlined btn--lg" href="https://github.com/Socksicle/desktop/releases/latest" data-detect-os>
-            <svg class="i i--20" aria-hidden="true"><use href="#i-download"/></svg>
-            <span data-os-label>Download</span>
-          </a>
-          <a class="btn btn--ghost btn--lg" href="https://github.com/Socksicle/desktop" target="_blank" rel="noopener">
-            <svg class="i i--20" aria-hidden="true"><use href="#i-github"/></svg>
-            <span data-i18n="hero.cta_source">GitHub</span>
-          </a>
-        </div>
-        <p class="hero__note" data-i18n="hero.note">Open source under MIT license.</p>
+  <section class="hero wrap" id="screens">
+    <div class="intro">
+      <h1>Socksicle</h1>
+      <p class="lede" data-i18n="hero.lede">An open source proxy client for Windows and Linux.</p>
+      <div class="actions">
+        <a class="btn btn--filled btn--lg" href="#download" data-detect-os>
+          <svg class="i i--18" aria-hidden="true"><use href="#i-download"/></svg>
+          <span data-os-label>Download</span>
+        </a>
+        <a class="source" href="https://github.com/Socksicle/desktop">
+          <svg class="i i--18" aria-hidden="true"><use href="#i-github"/></svg>GitHub
+        </a>
       </div>
-
-      <div class="hero__visual">
-        <div class="hero__visual-wrap">
-          <img class="hero__shot" src="assets/main.png" width="440" height="800" alt="Socksicle main window, connected, with the server list below" fetchpriority="high">
-        </div>
+      <div class="release">
+        <a href="https://github.com/Socksicle/desktop/releases/latest">v<span data-release-version>0.1.3</span></a>
+        <span aria-hidden="true">·</span>
+        <a href="#download" data-i18n="hero.builds">All downloads</a>
       </div>
     </div>
+    <div class="picker">
+      <button data-screen="0" aria-pressed="true" aria-controls="preview">
+        <strong data-i18n="screen.home">Servers</strong>
+        <span data-i18n="screen.home_desc">Keep subscriptions and local servers together.</span>
+      </button>
+      <button data-screen="1" aria-pressed="false" aria-controls="preview">
+        <strong data-i18n="screen.settings">Settings</strong>
+        <span data-i18n="screen.settings_desc">Set routing rules and keyboard shortcuts.</span>
+      </button>
+      <button data-screen="2" aria-pressed="false" aria-controls="preview">
+        <strong data-i18n="screen.about">Updates</strong>
+        <span data-i18n="screen.about_desc">Choose a release channel and check for updates.</span>
+      </button>
+    </div>
+    <div class="display" id="preview">
+      <button class="shot"><img src="assets/home-green.png" width="390" height="772" alt="Socksicle · Home" fetchpriority="high"></button>
+      <button class="shot" hidden><img src="assets/settings-green.png" width="390" height="772" alt="Socksicle · Settings"></button>
+      <button class="shot" hidden><img src="assets/about-green.png" width="390" height="772" alt="Socksicle · About"></button>
+    </div>
   </section>
-
+  <dialog class="viewer" aria-label="Socksicle">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <img alt="">
+    <div class="viewer-nav">
+      <button type="button" data-step="-1" aria-label="Previous">←</button>
+      <span aria-live="polite"></span>
+      <button type="button" data-step="1" aria-label="Next">→</button>
+    </div>
+  </dialog>
   <section class="section" id="protocols">
     <div class="wrap">
       <div class="section__head">
         <h2 data-i18n="proto.head">Supported protocols</h2>
-        <p data-i18n="proto.subhead">Links are parsed, validated and dispatched to the engine best suited for them.</p>
+        <p data-i18n="proto.subhead">Socksicle selects the engine automatically. VLESS XHTTP uses Xray.</p>
       </div>
 
+      <div class="engine-filters">
+        <button data-core="all" aria-pressed="true" data-i18n="proto.all">All</button>
+        <button data-core="sing-box" aria-pressed="false">sing-box</button>
+        <button data-core="Xray" aria-pressed="false">Xray</button>
+      </div>
       <table class="proto">
         <thead>
           <tr>
@@ -254,7 +265,7 @@
           <tr>
             <th scope="row">Shadowsocks</th>
             <td class="mono">sing-box, Xray</td>
-            <td data-i18n="proto.n_ss">SIP003 plugins are parsed but not forwarded to cores</td>
+            <td data-i18n="proto.n_ss">SIP003 plugin support</td>
           </tr>
           <tr>
             <th scope="row">VLESS</th>
@@ -273,7 +284,7 @@
           </tr>
           <tr>
             <th scope="row">Trojan</th>
-            <td class="mono">sing-box</td>
+            <td class="mono">sing-box, Xray</td>
             <td data-i18n="proto.n_trojan">Standard TLS transport</td>
           </tr>
           <tr>
@@ -281,50 +292,36 @@
             <td class="mono">sing-box</td>
             <td data-i18n="proto.n_tuic">TUIC v5</td>
           </tr>
+          <tr>
+            <th scope="row">AnyTLS</th>
+            <td class="mono">sing-box</td>
+            <td>anytls://</td>
+          </tr>
+          <tr>
+            <th scope="row">SOCKS</th>
+            <td class="mono">sing-box, Xray</td>
+            <td>SOCKS4 / 4a / 5</td>
+          </tr>
+          <tr>
+            <th scope="row">HTTP / HTTPS</th>
+            <td class="mono">sing-box, Xray</td>
+            <td>http-proxy:// · https-proxy://</td>
+          </tr>
+          <tr>
+            <th scope="row">SSH</th>
+            <td class="mono">sing-box</td>
+            <td data-i18n="proto.n_ssh">SSH tunnel</td>
+          </tr>
         </tbody>
       </table>
 
       <p class="formats">
         <span data-i18n="proto.accepted">Accepted links</span>
-        <span class="mono">ss:// vless:// vmess:// hysteria2:// hy2:// trojan:// trojan-go:// tuic:// tws3://</span>
+        <span class="mono">ss:// vless:// vmess:// hysteria2:// hy2:// trojan:// trojan-go:// tuic:// anytls:// socks:// socks4:// socks4a:// socks5:// http:// https:// http-proxy:// https-proxy:// ssh:// tws3://</span>
       </p>
     </div>
   </section>
 
-  <section class="section" id="screens">
-    <div class="wrap">
-      <div class="section__head">
-        <h2 data-i18n="screens.head">The app</h2>
-        <p data-i18n="screens.subhead">Home, settings and about.</p>
-      </div>
-
-      <div class="screens">
-        <figure class="screen reveal">
-          <img src="assets/main.png" width="440" height="800" loading="lazy" alt="Home screen with the power button, routing filter and server list">
-          <figcaption>
-            <span data-i18n="screens.main_title">Home</span>
-            <span data-i18n="screens.main_desc">Power, mode and the active server.</span>
-          </figcaption>
-        </figure>
-        <figure class="screen reveal" style="--d:.08s">
-          <img src="assets/settings.png" width="440" height="800" loading="lazy" alt="Settings screen with connection, tunnel, ping and appearance options">
-          <figcaption>
-            <span data-i18n="screens.settings_title">Settings</span>
-            <span data-i18n="screens.settings_desc">Grouped by what you are trying to change.</span>
-          </figcaption>
-        </figure>
-        <figure class="screen reveal" style="--d:.16s">
-          <img src="assets/about.png" width="440" height="800" loading="lazy" alt="About screen with version, core version and the TwinSock key">
-          <figcaption>
-            <span data-i18n="screens.about_title">About</span>
-            <span data-i18n="screens.about_desc">Version, core and your TwinSock key.</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Installation Section -->
   <section class="section" id="install">
     <div class="wrap">
       <div class="section__head">
@@ -352,7 +349,7 @@
         <div class="install-panel is-active" id="install-panel-linux" role="tabpanel" aria-labelledby="install-tab-linux" tabindex="0" data-panel-name="linux">
           <div class="install-panel__content">
             <h3 data-i18n="install.linux_curl_title">One-line automated installer</h3>
-            <p data-i18n="install.linux_curl_desc">Downloads the binary, sets up desktop integration, and configures permissions automatically:</p>
+            <p data-i18n="install.linux_curl_desc">Run the installer to choose between the AppImage and a build from source.</p>
             
             <div class="code-box">
               <code class="code-box__text mono">curl -fsSL https://iwtsd.online/socksicle/get | bash</code>
@@ -363,10 +360,21 @@
               </button>
             </div>
 
+            <h3 id="linux-source-title" data-i18n="install.linux_source_title">Install from source</h3>
+            <p data-i18n="install.linux_source_desc">Skip the menu and install the latest stable release from source. Requires Git and Python 3.10+ with venv.</p>
+            <div class="code-box">
+              <code class="code-box__text mono">curl -fsSL https://iwtsd.online/socksicle/get | bash -s -- --source</code>
+              <button class="copy-btn btn btn--sm btn--filled" type="button" aria-describedby="linux-source-title" data-copy-cmd="curl -fsSL https://iwtsd.online/socksicle/get | bash -s -- --source">
+                <svg class="i i--16 i-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+                <svg class="i i--16 i-check" aria-hidden="true"><use href="#i-check"/></svg>
+                <span class="copy-label" data-i18n="install.copy">Copy</span>
+              </button>
+            </div>
+
             <div class="install-alt">
               <span class="install-alt__label" data-i18n="install.alt_or">or download standalone AppImage:</span>
               <div class="install-alt__actions">
-                <a class="btn btn--outlined btn--sm" href="https://github.com/Socksicle/desktop/releases/download/v0.1.1/Socksicle-0.1.1-x86_64.AppImage" data-link-linux-appimage>
+                <a class="btn btn--outlined btn--sm" href="https://github.com/Socksicle/desktop/releases/download/v0.1.3/Socksicle-0.1.3-x86_64.AppImage" data-link-linux-appimage>
                   <svg class="i i--16" aria-hidden="true"><use href="#i-download"/></svg>
                   <span data-i18n="install.download_appimage">Download AppImage</span>
                 </a>
@@ -380,13 +388,13 @@
         <div class="install-panel" id="install-panel-windows" role="tabpanel" aria-labelledby="install-tab-windows" tabindex="0" hidden data-panel-name="windows">
           <div class="install-panel__content">
             <h3 data-i18n="install.windows_title">Windows Installer &amp; Portable</h3>
-            <p data-i18n="install.windows_desc">Requires Windows 10/11 x64. Bundles sing-box and wintun driver for system-wide TUN support.</p>
+            <p data-i18n="install.windows_desc">Windows 10/11 x64. Both downloads include sing-box, Xray and the Wintun driver.</p>
             <div class="windows-dl-buttons">
-              <a class="btn btn--filled btn--lg" href="https://github.com/Socksicle/desktop/releases/download/v0.1.1/Socksicle-Setup-0.1.1-x64.exe" data-link-win-setup>
+              <a class="btn btn--filled btn--lg" href="https://github.com/Socksicle/desktop/releases/download/v0.1.3/Socksicle-Setup-0.1.3-x64.exe" data-link-win-setup>
                 <svg class="i i--20" aria-hidden="true"><use href="#i-download"/></svg>
                 <span data-i18n="install.win_setup">Download Setup (.exe)</span>
               </a>
-              <a class="btn btn--outlined btn--lg" href="https://github.com/Socksicle/desktop/releases/download/v0.1.1/Socksicle-0.1.1-Windows-Portable-x64.zip" data-link-win-portable>
+              <a class="btn btn--outlined btn--lg" href="https://github.com/Socksicle/desktop/releases/download/v0.1.3/Socksicle-0.1.3-Windows-Portable-x64.zip" data-link-win-portable>
                 <svg class="i i--20" aria-hidden="true"><use href="#i-download"/></svg>
                 <span data-i18n="install.win_portable">Portable (.zip)</span>
               </a>
@@ -425,7 +433,7 @@ python main.py</code></pre>
       <div class="section__head">
         <h2 data-i18n="dl.head">Download</h2>
         <p>
-          <span data-i18n="dl.subhead_prefix">Version</span> <span data-release-version>0.1.1</span> <span data-i18n="dl.subhead_suffix">for Windows x64 and Linux x86_64. Prebuilt releases bundle sing-box.</span>
+          <span data-i18n="dl.subhead_prefix">Version</span> <span data-release-version>0.1.3</span> <span data-i18n="dl.subhead_suffix">· Standard builds include sing-box and Xray.</span>
         </p>
       </div>
 
@@ -435,15 +443,15 @@ python main.py</code></pre>
             <span class="set-icon set-icon--lg" aria-hidden="true"><svg class="i i--22"><use href="#i-windows"/></svg></span>
             <div>
               <h3 data-i18n="dl.win_title">Windows</h3>
-              <p data-i18n="dl.win_desc">Installer or portable, both x64.</p>
+              <p data-i18n="dl.win_desc">Windows 10 / 11 · x64</p>
             </div>
           </div>
-          <a class="dl-link" href="https://github.com/Socksicle/desktop/releases/download/v0.1.1/Socksicle-Setup-0.1.1-x64.exe" data-link-win-setup>
-            <span><strong data-i18n="dl.win_inst">Installer</strong><em>Setup .exe</em></span>
+          <a class="dl-link" href="https://github.com/Socksicle/desktop/releases/download/v0.1.3/Socksicle-Setup-0.1.3-x64.exe" data-link-win-setup>
+            <span><strong data-i18n="dl.win_inst">Installer</strong><em>.exe</em></span>
             <span class="mono"><span data-win-setup-size></span><svg class="i i--16" aria-hidden="true"><use href="#i-download"/></svg></span>
           </a>
-          <a class="dl-link" href="https://github.com/Socksicle/desktop/releases/download/v0.1.1/Socksicle-0.1.1-Windows-Portable-x64.zip" data-link-win-portable>
-            <span><strong data-i18n="dl.win_port">Portable</strong><em>ZIP archive</em></span>
+          <a class="dl-link" href="https://github.com/Socksicle/desktop/releases/download/v0.1.3/Socksicle-0.1.3-Windows-Portable-x64.zip" data-link-win-portable>
+            <span><strong data-i18n="dl.win_port">Portable</strong><em>.zip</em></span>
             <span class="mono"><span data-win-portable-size></span><svg class="i i--16" aria-hidden="true"><use href="#i-download"/></svg></span>
           </a>
         </article>
@@ -453,37 +461,31 @@ python main.py</code></pre>
             <span class="set-icon set-icon--lg" aria-hidden="true"><svg class="i i--22"><use href="#i-linux"/></svg></span>
             <div>
               <h3 data-i18n="dl.linux_title">Linux</h3>
-              <p data-i18n="dl.linux_desc">AppImage, no install step.</p>
+              <p data-i18n="dl.linux_desc">x86_64</p>
             </div>
           </div>
-          <a class="dl-link" href="https://github.com/Socksicle/desktop/releases/download/v0.1.1/Socksicle-0.1.1-x86_64.AppImage" data-link-linux-appimage>
-            <span><strong data-i18n="dl.linux_appimage">AppImage</strong><em>chmod +x, then run</em></span>
+          <a class="dl-link" href="https://github.com/Socksicle/desktop/releases/download/v0.1.3/Socksicle-0.1.3-x86_64.AppImage" data-link-linux-appimage>
+            <span><strong data-i18n="dl.linux_appimage">AppImage</strong><em data-i18n="dl.run">Make executable and run</em></span>
             <span class="mono"><span data-linux-appimage-size></span><svg class="i i--16" aria-hidden="true"><use href="#i-download"/></svg></span>
           </a>
-          <a class="dl-link" href="https://github.com/Socksicle/desktop/releases" target="_blank" rel="noopener">
-            <span><strong data-i18n="dl.all_releases">All releases</strong><em data-i18n="dl.all_releases_sub">Older builds and changelogs</em></span>
-            <span class="mono"><svg class="i i--16" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-        </article>
-
-        <article class="dl-card">
-          <div class="dl-card__head">
-            <span class="set-icon set-icon--lg" aria-hidden="true"><svg class="i i--22"><use href="#i-terminal"/></svg></span>
-            <div>
-              <h3 data-i18n="dl.source_title">From source</h3>
-              <p data-i18n="dl.source_desc">Python 3.10 or newer.</p>
-            </div>
-          </div>
-          <a class="dl-link" href="https://github.com/Socksicle/desktop#running-from-source" target="_blank" rel="noopener">
-            <span><strong data-i18n="dl.source_guide">Read the guide</strong><em>git clone, pip install -e &quot;.[dev]&quot;</em></span>
-            <span class="mono"><svg class="i i--16" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <a class="dl-link" href="https://github.com/Socksicle/desktop/releases/download/v0.1.3/Socksicle-0.1.3-Linux-x86_64.tar.xz" data-link-linux-archive>
+            <span><strong data-i18n="dl.archive">Archive</strong><em>.tar.xz</em></span>
+            <span class="mono"><span data-linux-archive-size></span><svg class="i i--16" aria-hidden="true"><use href="#i-download"/></svg></span>
           </a>
         </article>
       </div>
 
-      <p class="fine" data-i18n="dl.fine">
-        TUN mode needs Administrator on Windows (wintun.dll ships with the build) and pkexec on Linux. Xray is optional: put it in bin/xray/ or your PATH.
-      </p>
+      <div class="dl-more">
+        <a href="https://github.com/Socksicle/desktop#run-from-source">
+          <svg class="i i--16" aria-hidden="true"><use href="#i-terminal"/></svg>
+          <span data-i18n="dl.source_guide">Build from source</span>
+        </a>
+        <a href="https://github.com/Socksicle/desktop/releases">
+          <span data-i18n="dl.all_releases">All builds and releases</span>
+          <svg class="i i--16" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+      <p class="fine" data-i18n="dl.fine">TUN requires administrator rights on Windows and pkexec on Linux.</p>
     </div>
   </section>
 
@@ -511,7 +513,7 @@ python main.py</code></pre>
         <details class="faq__item">
           <summary class="faq__summary"><span data-i18n="faq.q3">Do I have to install sing-box or Xray?</span></summary>
           <div class="faq__content">
-            <p data-i18n="faq.a3">No. Release builds bundle sing-box. Xray is optional: install it into bin/xray/ or your PATH if you need XHTTP or want to compare engines.</p>
+            <p data-i18n="faq.a3">Standard builds include both engines. Without-Xray includes only sing-box. Coreless requires you to supply the engines in bin/ or on your PATH. VLESS XHTTP requires Xray.</p>
           </div>
         </details>
         <details class="faq__item">
@@ -536,45 +538,23 @@ python main.py</code></pre>
     </div>
   </section>
 
-  <!-- Donate Section -->
-  <section class="section" id="donate">
-    <div class="wrap wrap--narrow">
-      <div class="section__head">
-        <h2 data-i18n="donate.head">Donate</h2>
-        <p data-i18n="donate.subhead">Support Socksicle development with any coin.</p>
-      </div>
-
-      <div class="donate-grid">
-        <div class="donate-item">
-          <iframe src="https://hiddenswap.com/pay/QHzQqT5t/embed" title="Donate from $1" width="340" height="440" style="border:0;border-radius:16px;max-width:100%" loading="lazy"></iframe>
-          <span class="donate-item__caption" data-i18n="donate.from_1">From $1</span>
-        </div>
-        <div class="donate-item">
-          <iframe src="https://hiddenswap.com/pay/BgHAxRJU/embed" title="Donate from $10" width="340" height="440" style="border:0;border-radius:16px;max-width:100%" loading="lazy"></iframe>
-          <span class="donate-item__caption" data-i18n="donate.from_10">From $10</span>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="footer">
   <div class="wrap footer__inner">
     <div class="footer__brand">
       <a class="brand" href="#top">
-        <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="30" height="30">
+        <img class="brand__mark" src="assets/socksicle.svg" alt="" width="30" height="30">
         <span class="brand__name">Socksicle</span>
       </a>
       <p data-i18n="footer.desc">A desktop proxy client for Windows and Linux.</p>
-      <p class="footer__meta mono"><span data-release-version>0.1.1</span> · MIT</p>
+      <p class="footer__meta mono"><span data-release-version>0.1.3</span> · MIT</p>
     </div>
     <nav class="footer__col" aria-label="Product">
       <h4 data-i18n="footer.product">Product</h4>
       <a href="#protocols" data-i18n="nav.protocols">Protocols</a>
-      <a href="#screens" data-i18n="nav.screens">Screens</a>
       <a href="#install" data-i18n="nav.install">Install</a>
       <a href="#download" data-i18n="nav.download">Download</a>
-      <a href="#donate" data-i18n="nav.donate">Donate</a>
     </nav>
     <nav class="footer__col" aria-label="Resources">
       <h4 data-i18n="footer.resources">Resources</h4>
@@ -585,7 +565,8 @@ python main.py</code></pre>
     </nav>
     <nav class="footer__col" aria-label="Community">
       <h4 data-i18n="footer.community">Community</h4>
-      <a href="https://t.me/iwtsddev" target="_blank" rel="noopener"><svg class="i i--16" aria-hidden="true"><use href="#i-telegram"/></svg>Telegram</a>
+      <a href="https://t.me/iwtsddev" target="_blank" rel="noopener"><svg class="i i--16" aria-hidden="true"><use href="#i-telegram"/></svg><span data-i18n="footer.channel">Telegram channel</span></a>
+      <a href="https://t.me/iwtsyddd" target="_blank" rel="noopener"><svg class="i i--16" aria-hidden="true"><use href="#i-telegram"/></svg><span data-i18n="footer.dm">Telegram DM</span></a>
       <a href="https://github.com/Socksicle/desktop" target="_blank" rel="noopener"><svg class="i i--16" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
     </nav>
   </div>
@@ -595,6 +576,6 @@ python main.py</code></pre>
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=telegram"></script>
 </body>
 </html>

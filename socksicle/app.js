@@ -7,44 +7,45 @@
   /* OS Detection -------------------------------------------- */
   const detectedOS = /Windows/i.test(navigator.userAgent)
     ? 'windows'
-    : /Linux/i.test(navigator.userAgent)
+    : /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent)
       ? 'linux'
       : null;
 
   /* Default Release Constants & Fallbacks ------------------- */
-  const FALLBACK_TAG = 'v0.1.1';
-  const FALLBACK_VERSION = '0.1.1';
+  const FALLBACK_TAG = 'v0.1.3';
+  const FALLBACK_VERSION = '0.1.3';
 
   /* Translations Dictionary --------------------------------- */
   const I18N = {
     en: {
+      'proto.all': 'All',
       'site.title': 'Socksicle: proxy client for Windows and Linux',
-      'site.desc': 'A desktop proxy client for Windows and Linux. Six protocols, sing-box and Xray, TwinSock encrypted node exchange and a Material 3 interface.',
+      'site.desc': 'A desktop proxy client for Windows and Linux. Ten protocols, sing-box and Xray, TwinSock encrypted node exchange and a Material 3 interface.',
 
       'nav.skip': 'Skip to content',
       'nav.protocols': 'Protocols',
-      'nav.screens': 'Screens',
       'nav.install': 'Install',
       'nav.download': 'Download',
       'nav.faq': 'FAQ',
-      'nav.donate': 'Donate',
-      'nav.btn_install': 'Install',
 
-      'hero.title': 'A proxy client for <span class="accent">Windows and Linux.</span>',
-      'hero.lede': 'Desktop GUI built on PySide6 with native Material 3. Supports Shadowsocks, VLESS, VMess, Hysteria 2, TUIC and system TUN. Connects directly to your own nodes without accounts or third-party servers.',
-      'hero.cta_install': 'Terminal Install',
-      'hero.cta_source': 'GitHub',
-      'hero.note': 'Open source under MIT license.',
+      'hero.lede': 'An open source proxy client for Windows and Linux.',
+      'hero.builds': 'All downloads',
+      'screen.home': 'Servers',
+      'screen.home_desc': 'Keep subscriptions and local servers together.',
+      'screen.settings': 'Settings',
+      'screen.settings_desc': 'Set routing rules and keyboard shortcuts.',
+      'screen.about': 'Updates',
+      'screen.about_desc': 'Choose a release channel and check for updates.',
       'hero.dl_windows': 'Download for Windows',
       'hero.dl_linux': 'Download for Linux',
       'hero.dl_default': 'Download',
 
-      'proto.head': 'Supported protocols',
-      'proto.subhead': 'Links are parsed, validated and dispatched to the engine best suited for them.',
+      'proto.head': 'Protocols',
+      'proto.subhead': 'Socksicle selects the engine automatically. VLESS XHTTP uses Xray.',
       'proto.th_protocol': 'Protocol',
       'proto.th_engine': 'Engine',
       'proto.th_notes': 'Notes',
-      'proto.n_ss': 'SIP003 plugins are parsed but not forwarded to cores',
+      'proto.n_ss': 'SIP003 plugin support',
       'proto.n_vless': 'XHTTP transport requires Xray',
       'proto.n_vmess': 'TCP, WebSocket and gRPC',
       'proto.n_hy2': 'Obfs needs both the type and the password',
@@ -52,27 +53,21 @@
       'proto.n_tuic': 'TUIC v5',
       'proto.accepted': 'Accepted links',
 
-      'screens.head': 'The app',
-      'screens.subhead': 'Home, settings and about.',
-      'screens.main_title': 'Home',
-      'screens.main_desc': 'Power, mode and the active server.',
-      'screens.settings_title': 'Settings',
-      'screens.settings_desc': 'Grouped by what you are trying to change.',
-      'screens.about_title': 'About',
-      'screens.about_desc': 'Version, core and your TwinSock key.',
 
       'install.head': 'How to install',
       'install.subhead': 'Fast and simple setup across Linux and Windows.',
       'install.tab_linux': 'Linux (Recommended)',
       'install.tab_source': 'From Source',
       'install.linux_curl_title': 'One-line automated installer',
-      'install.linux_curl_desc': 'Downloads the binary, sets up desktop integration, and configures permissions automatically:',
+      'install.linux_curl_desc': 'Run the installer to choose between the AppImage and a build from source.',
+      'install.linux_source_title': 'Install from source',
+      'install.linux_source_desc': 'Skip the menu and install the latest stable release from source. Requires Git and Python 3.10+ with venv.',
       'install.copy': 'Copy',
       'install.copied': 'Copied!',
       'install.alt_or': 'or download standalone AppImage:',
       'install.download_appimage': 'Download AppImage',
       'install.windows_title': 'Windows Installer & Portable',
-      'install.windows_desc': 'Requires Windows 10/11 x64. Bundles sing-box and wintun driver for system-wide TUN support.',
+      'install.windows_desc': 'Windows 10/11 x64. Both downloads include sing-box, Xray and the Wintun driver.',
       'install.win_setup': 'Download Setup (.exe)',
       'install.win_portable': 'Portable (.zip)',
       'install.win_note': 'Administrator privileges are required only for enabling TUN mode.',
@@ -80,30 +75,30 @@
       'install.source_desc': 'Requires Python 3.10+ and external sing-box or Xray binaries:',
 
       'dl.head': 'Download',
+      'dl.archive': 'Archive',
+      'dl.run': 'Make executable and run',
+      'proto.n_ssh': 'SSH tunnel',
       'dl.subhead_prefix': 'Version',
-      'dl.subhead_suffix': 'for Windows x64 and Linux x86_64. Prebuilt releases bundle sing-box.',
+      'dl.subhead_suffix': '· Standard builds include sing-box and Xray.',
       'dl.win_title': 'Windows',
-      'dl.win_desc': 'Installer or portable, both x64.',
+      'dl.win_desc': 'Windows 10 / 11 · x64',
       'dl.win_inst': 'Installer',
       'dl.win_port': 'Portable',
       'dl.linux_title': 'Linux',
-      'dl.linux_desc': 'AppImage, no install step.',
+      'dl.linux_desc': 'x86_64',
       'dl.linux_appimage': 'AppImage',
-      'dl.all_releases': 'All releases',
-      'dl.all_releases_sub': 'Older builds and changelogs',
-      'dl.source_title': 'From source',
-      'dl.source_desc': 'Python 3.10 or newer.',
-      'dl.source_guide': 'Read the guide',
-      'dl.fine': 'TUN mode needs Administrator on Windows (wintun.dll ships with the build) and pkexec on Linux. Xray is optional: put it in bin/xray/ or your PATH.',
+      'dl.all_releases': 'All builds and releases',
+      'dl.source_guide': 'Build from source',
+      'dl.fine': 'TUN requires administrator rights on Windows and pkexec on Linux.',
 
-      'faq.head': 'Frequently Asked Questions',
+      'faq.head': 'FAQ',
       'faq.subhead': 'Everything you need to know about Socksicle.',
       'faq.q1': 'Is it free?',
       'faq.a1': 'Yes. Socksicle is MIT licensed and the source is on GitHub. There is no paid tier and no account. sing-box and Xray are separate projects with their own licences.',
       'faq.q2': 'Does it work with my subscription?',
       'faq.a2': 'If your provider gives you an HTTPS URL that returns plain text, Base64 or SIP008 JSON, yes. Import it once and Socksicle refreshes nodes on a schedule with SSRF protection.',
       'faq.q3': 'Do I have to install sing-box or Xray?',
-      'faq.a3': 'No. Release builds bundle sing-box. Xray is optional: install it into bin/xray/ or your PATH if you need XHTTP or want to compare engines.',
+      'faq.a3': 'Standard builds include both engines. Without-Xray includes only sing-box. Coreless requires you to supply the engines in bin/ or on your PATH. VLESS XHTTP requires Xray.',
       'faq.q4': 'What does TUN mode require?',
       'faq.a4': 'Administrator privileges on Windows and pkexec on Linux, because the app has to create a virtual network adapter. SOCKS5 mode needs neither.',
       'faq.q5': 'Where is my data stored?',
@@ -111,10 +106,6 @@
       'faq.q6': 'Is there a macOS build?',
       'faq.a6': 'Not yet. macOS is explicitly unsupported in this repository, and there is no build for it.',
 
-      'donate.head': 'Donate',
-      'donate.subhead': 'Support Socksicle development with any coin.',
-      'donate.from_1': 'From $1',
-      'donate.from_10': 'From $10',
 
       'footer.desc': 'A desktop proxy client for Windows and Linux.',
       'footer.product': 'Product',
@@ -124,37 +115,40 @@
       'footer.releases': 'Releases',
       'footer.issues': 'Issues',
       'footer.licence': 'Licence',
+      'footer.channel': 'Telegram channel',
+      'footer.dm': 'Telegram DM',
       'footer.copy': 'sing-box and Xray are separate projects under their own licences.'
     },
 
     ru: {
-      'site.title': 'Socksicle — прокси-клиент для Windows и Linux',
-      'site.desc': 'Десктопный прокси-клиент для Windows и Linux. Шесть протоколов, ядра sing-box и Xray, зашифрованный обмен серверами TwinSock и интерфейс Material 3.',
+      'proto.all': 'Все',
+      'site.title': 'Socksicle прокси-клиент для Windows и Linux',
+      'site.desc': 'Десктопный прокси-клиент для Windows и Linux. Десять протоколов, ядра sing-box и Xray, зашифрованный обмен серверами TwinSock и интерфейс Material 3.',
 
       'nav.skip': 'Перейти к контенту',
       'nav.protocols': 'Протоколы',
-      'nav.screens': 'Скриншоты',
       'nav.install': 'Установка',
       'nav.download': 'Скачать',
       'nav.faq': 'Вопросы',
-      'nav.donate': 'Донат',
-      'nav.btn_install': 'Установить',
 
-      'hero.title': 'Прокси-клиент для <span class="accent">Windows и Linux.</span>',
-      'hero.lede': 'Графический интерфейс на PySide6 с нативным Material 3. Поддерживает Shadowsocks, VLESS, VMess, Hysteria 2, TUIC и системный TUN. Прямое подключение к вашим узлам без регистрации и сторонних серверов.',
-      'hero.cta_install': 'Установка через терминал',
-      'hero.cta_source': 'GitHub',
-      'hero.note': 'Открытый исходный код под лицензией MIT.',
+      'hero.lede': 'Прокси-клиент с открытым кодом для Windows и Linux.',
+      'hero.builds': 'Все сборки',
+      'screen.home': 'Серверы',
+      'screen.home_desc': 'Подписки и локальные серверы в одном списке.',
+      'screen.settings': 'Настройки',
+      'screen.settings_desc': 'Правила маршрутизации и горячие клавиши.',
+      'screen.about': 'Обновления',
+      'screen.about_desc': 'Выбор канала и проверка новых версий.',
       'hero.dl_windows': 'Скачать для Windows',
       'hero.dl_linux': 'Скачать для Linux',
       'hero.dl_default': 'Скачать',
 
-      'proto.head': 'Поддерживаемые протоколы',
-      'proto.subhead': 'Ссылки парсятся, проверяются и передаются оптимальному движку.',
+      'proto.head': 'Протоколы',
+      'proto.subhead': 'Socksicle выбирает движок автоматически. Для VLESS XHTTP используется Xray.',
       'proto.th_protocol': 'Протокол',
       'proto.th_engine': 'Движок',
       'proto.th_notes': 'Примечания',
-      'proto.n_ss': 'Плагины SIP003 парсятся, но не передаются ядрам',
+      'proto.n_ss': 'Поддержка плагинов SIP003',
       'proto.n_vless': 'Транспорт XHTTP требует ядра Xray',
       'proto.n_vmess': 'TCP, WebSocket и gRPC',
       'proto.n_hy2': 'Для обфускации нужен тип и пароль',
@@ -162,27 +156,21 @@
       'proto.n_tuic': 'TUIC версии 5',
       'proto.accepted': 'Форматы ссылок',
 
-      'screens.head': 'Интерфейс',
-      'screens.subhead': 'Главная, настройки и о программе.',
-      'screens.main_title': 'Главная',
-      'screens.main_desc': 'Питание, режим и активный сервер.',
-      'screens.settings_title': 'Настройки',
-      'screens.settings_desc': 'Сгруппированы по типам параметров.',
-      'screens.about_title': 'О программе',
-      'screens.about_desc': 'Версия ядра, билд и ваш ключ TwinSock.',
 
       'install.head': 'Как установить',
       'install.subhead': 'Самый быстрый и надежный запуск на Linux и Windows.',
       'install.tab_linux': 'Linux (Рекомендуется)',
       'install.tab_source': 'Из исходников',
       'install.linux_curl_title': 'Быстрая установка одной командой',
-      'install.linux_curl_desc': 'Скрипт скачивает бинарник, интегрирует приложение в систему и настраивает права:',
+      'install.linux_curl_desc': 'Запустите скрипт и выберите AppImage или установку из исходников.',
+      'install.linux_source_title': 'Установка из исходников',
+      'install.linux_source_desc': 'Скрипт сразу установит последнюю стабильную версию из исходников без выбора в меню. Нужны Git и Python 3.10+ с модулем venv.',
       'install.copy': 'Скопировать',
       'install.copied': 'Скопировано!',
       'install.alt_or': 'или скачайте автономный AppImage:',
       'install.download_appimage': 'Скачать AppImage',
       'install.windows_title': 'Установщик и Portable для Windows',
-      'install.windows_desc': 'Поддерживаются Windows 10/11 x64. Включает sing-box и драйвер wintun для системного TUN.',
+      'install.windows_desc': 'Windows 10/11 x64. В обе сборки входят sing-box, Xray и драйвер Wintun.',
       'install.win_setup': 'Скачать Setup (.exe)',
       'install.win_portable': 'Портативная версия (.zip)',
       'install.win_note': 'Права администратора требуются исключительно для работы режима TUN.',
@@ -190,30 +178,30 @@
       'install.source_desc': 'Требуется Python 3.10+ и бинарники sing-box или Xray:',
 
       'dl.head': 'Загрузки',
+      'dl.archive': 'Архив',
+      'dl.run': 'Разрешите запуск файла и откройте его',
+      'proto.n_ssh': 'SSH-туннель',
       'dl.subhead_prefix': 'Версия',
-      'dl.subhead_suffix': 'для Windows x64 и Linux x86_64. Готовые сборки включают sing-box.',
+      'dl.subhead_suffix': '· Стандартные сборки включают sing-box и Xray.',
       'dl.win_title': 'Windows',
-      'dl.win_desc': 'Установщик или portable-архив, x64.',
+      'dl.win_desc': 'Windows 10 / 11 · x64',
       'dl.win_inst': 'Установщик',
       'dl.win_port': 'Портативная',
       'dl.linux_title': 'Linux',
-      'dl.linux_desc': 'AppImage без необходимости установки.',
+      'dl.linux_desc': 'x86_64',
       'dl.linux_appimage': 'AppImage',
-      'dl.all_releases': 'Все релизы',
-      'dl.all_releases_sub': 'Предыдущие версии и чейнджлог',
-      'dl.source_title': 'Из исходников',
-      'dl.source_desc': 'Python 3.10 или новее.',
-      'dl.source_guide': 'Руководство по сборке',
-      'dl.fine': 'Режиму TUN требуются права Администратора на Windows (wintun.dll входит в сборку) и pkexec на Linux. Xray опционален: поместите его в bin/xray/ или ваш PATH.',
+      'dl.all_releases': 'Все сборки и релизы',
+      'dl.source_guide': 'Сборка из исходников',
+      'dl.fine': 'Для TUN нужны права администратора в Windows и pkexec в Linux.',
 
-      'faq.head': 'Часто задаваемые вопросы',
+      'faq.head': 'Вопросы и ответы',
       'faq.subhead': 'Ответы на ключевые вопросы о работе Socksicle.',
       'faq.q1': 'Это бесплатно?',
       'faq.a1': 'Да. Socksicle распространяется под свободной лицензией MIT, а весь исходный код открыт на GitHub. Никаких платных тарифов, подписок и сбора данных. sing-box и Xray — отдельные проекты со своими лицензиями.',
       'faq.q2': 'Работает ли приложение с моими подписками?',
       'faq.a2': 'Да, если ваш провайдер предоставляет HTTPS-ссылку с открытым текстом, Base64 или SIP008 JSON. Добавьте ссылку один раз — Socksicle автоматически устранит дубликаты и будет обновлять ноды по расписанию с защитой от SSRF.',
       'faq.q3': 'Нужно ли отдельно ставить sing-box или Xray?',
-      'faq.a3': 'Нет. sing-box уже включен во все релизные сборки. Xray опционален: если вам нужен протокол XHTTP или вы хотите сравнивать производительность ядер, просто положите бинарник xray в bin/xray/ или добавьте в PATH.',
+      'faq.a3': 'В стандартной сборке есть оба движка. В Without-Xray есть только sing-box. Для Coreless добавьте движки в bin/ или PATH. Для VLESS XHTTP нужен Xray.',
       'faq.q4': 'Что требуется для режима TUN?',
       'faq.a4': 'Права администратора на Windows (библиотека wintun.dll поставляется вместе с приложением) и pkexec / Polkit на Linux, так как создание виртуального сетевого адаптера требует системных привилегий. Режим локального SOCKS5 не требует повышенных прав.',
       'faq.q5': 'Где сохраняются мои данные?',
@@ -221,10 +209,6 @@
       'faq.q6': 'Есть ли сборка для macOS?',
       'faq.a6': 'Пока нет. На текущий момент Socksicle разрабатывается исключительно для Linux и Windows.',
 
-      'donate.head': 'Поддержать проект',
-      'donate.subhead': 'Поддержите разработку Socksicle любой криптовалютой.',
-      'donate.from_1': 'От $1',
-      'donate.from_10': 'От $10',
 
       'footer.desc': 'Десктопный клиент прокси для Windows и Linux.',
       'footer.product': 'Продукт',
@@ -234,6 +218,8 @@
       'footer.releases': 'Релизы',
       'footer.issues': 'Ошибки и тикеты',
       'footer.licence': 'Лицензия',
+      'footer.channel': 'Telegram-канал',
+      'footer.dm': 'ЛС в Telegram',
       'footer.copy': 'sing-box и Xray являются сторонними проектами со своими лицензиями.'
     }
   };
@@ -241,9 +227,6 @@
   /* Current State ------------------------------------------- */
   let currentLang = root.lang || 'en';
   if (currentLang !== 'ru') currentLang = 'en';
-
-  let currentTag = FALLBACK_TAG;
-  let currentVersion = FALLBACK_VERSION;
 
   /* Language Switcher & Layout Stabilization ---------------- */
   const langSwitch = document.querySelector('.lang-switch');
@@ -257,10 +240,10 @@
     const labelEl = heroCta.querySelector('[data-os-label]');
 
     if (detectedOS === 'windows') {
-      heroCta.href = `https://github.com/Socksicle/desktop/releases/download/${currentTag}/Socksicle-Setup-${currentVersion}-x64.exe`;
+      heroCta.href = document.querySelector('[data-link-win-setup]').href;
       if (labelEl) labelEl.textContent = dict['hero.dl_windows'];
     } else if (detectedOS === 'linux') {
-      heroCta.href = '#install';
+      heroCta.href = document.querySelector('[data-link-linux-appimage]').href;
       if (labelEl) labelEl.textContent = dict['hero.dl_linux'];
     } else {
       heroCta.href = '#download';
@@ -364,91 +347,40 @@
     });
   }
 
-  /* Ripple Micro-interaction -------------------------------- */
-  if (!reduceMotion) {
-    document.querySelectorAll('.btn').forEach((btn) => {
-      btn.addEventListener('pointerdown', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height) * 2;
-        const wave = document.createElement('span');
-        wave.className = 'ripple__wave';
-        wave.style.width = wave.style.height = `${size}px`;
-        wave.style.left = `${e.clientX - rect.left}px`;
-        wave.style.top = `${e.clientY - rect.top}px`;
-        btn.appendChild(wave);
-        setTimeout(() => wave.remove(), 600);
-      });
-    });
-  }
-
-  /* Scroll Reveal ------------------------------------------- */
-  const reveals = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) || reduceMotion) {
-    reveals.forEach((el) => el.classList.add('is-in'));
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '120px 0px 60px 0px', threshold: 0.01 });
-    reveals.forEach((el) => io.observe(el));
-  }
-
   /* Dynamic GitHub Releases API ----------------------------- */
   const formatBytes = (bytes) => {
     if (!bytes || isNaN(bytes)) return '';
     const mb = bytes / (1024 * 1024);
-    return `${mb.toFixed(1)} MB`;
+    return `${mb.toFixed(1)} MiB`;
   };
 
   const applyReleaseData = (tag, version, assets) => {
     if (!tag || !version) return;
-    currentTag = tag;
-    currentVersion = version;
 
     document.querySelectorAll('[data-release-version]').forEach((el) => {
       el.textContent = version;
     });
 
-    let winSetupUrl = `https://github.com/Socksicle/desktop/releases/download/${tag}/Socksicle-Setup-${version}-x64.exe`;
-    let winPortableUrl = `https://github.com/Socksicle/desktop/releases/download/${tag}/Socksicle-${version}-Windows-Portable-x64.zip`;
-    let linuxAppImageUrl = `https://github.com/Socksicle/desktop/releases/download/${tag}/Socksicle-${version}-x86_64.AppImage`;
-
-    if (Array.isArray(assets) && assets.length > 0) {
-      const exactSetup = assets.find((a) => a.name === `Socksicle-Setup-${version}-x64.exe`);
-      const exactPortable = assets.find((a) => a.name === `Socksicle-${version}-Windows-Portable-x64.zip`);
-      const exactAppImage = assets.find((a) => a.name === `Socksicle-${version}-x86_64.AppImage`);
-
-      if (exactSetup) {
-        winSetupUrl = exactSetup.browser_download_url;
-        const sizeStr = formatBytes(exactSetup.size);
-        if (sizeStr) document.querySelectorAll('[data-win-setup-size]').forEach((el) => el.textContent = sizeStr);
-      }
-      if (exactPortable) {
-        winPortableUrl = exactPortable.browser_download_url;
-        const sizeStr = formatBytes(exactPortable.size);
-        if (sizeStr) document.querySelectorAll('[data-win-portable-size]').forEach((el) => el.textContent = sizeStr);
-      }
-      if (exactAppImage) {
-        linuxAppImageUrl = exactAppImage.browser_download_url;
-        const sizeStr = formatBytes(exactAppImage.size);
-        if (sizeStr) document.querySelectorAll('[data-linux-appimage-size]').forEach((el) => el.textContent = sizeStr);
-      }
+    const files = {
+      'win-setup': `Socksicle-Setup-${version}-x64.exe`,
+      'win-portable': `Socksicle-${version}-Windows-Portable-x64.zip`,
+      'linux-appimage': `Socksicle-${version}-x86_64.AppImage`,
+      'linux-archive': `Socksicle-${version}-Linux-x86_64.tar.xz`
+    };
+    const releases = 'https://github.com/Socksicle/desktop/releases';
+    for (const [key, name] of Object.entries(files)) {
+      const asset = assets?.find(item => item.name === name);
+      const url = assets && !asset ? `${releases}/tag/${tag}` : `${releases}/download/${tag}/${name}`;
+      document.querySelectorAll(`[data-link-${key}]`).forEach(link => link.href = url);
+      document.querySelectorAll(`[data-${key}-size]`).forEach(el => el.textContent = formatBytes(asset?.size));
     }
-
-    document.querySelectorAll('[data-link-win-setup]').forEach((a) => a.href = winSetupUrl);
-    document.querySelectorAll('[data-link-win-portable]').forEach((a) => a.href = winPortableUrl);
-    document.querySelectorAll('[data-link-linux-appimage]').forEach((a) => a.href = linuxAppImageUrl);
 
     updateDetectedOSLabel();
   };
 
   // Hydrate immediately with cached release or defaults
   try {
-    const cached = JSON.parse(localStorage.getItem('socksicle_cached_rel') || 'null');
+    const cached = JSON.parse(localStorage.getItem('socksicle_stable_rel') || 'null');
     if (cached?.tag && cached?.version) {
       applyReleaseData(cached.tag, cached.version, cached.assets);
     } else {
@@ -460,33 +392,20 @@
 
   const fetchGitHubVersion = async () => {
     try {
-      const releaseRes = await fetch('https://api.github.com/repos/Socksicle/desktop/releases');
+      const releaseRes = await fetch('https://api.github.com/repos/Socksicle/desktop/releases/latest');
       if (releaseRes.ok) {
-        const releases = await releaseRes.json();
-        if (Array.isArray(releases) && releases.length > 0) {
-          const rel = releases[0];
+        const rel = await releaseRes.json();
+        if (rel.tag_name && rel.assets?.length) {
           const tag = rel.tag_name || '';
           const ver = tag.replace(/^v/, '');
           applyReleaseData(tag, ver, rel.assets);
           try {
-            localStorage.setItem('socksicle_cached_rel', JSON.stringify({ tag, version: ver, assets: rel.assets }));
+            localStorage.setItem('socksicle_stable_rel', JSON.stringify({ tag, version: ver, assets: rel.assets }));
           } catch (e) {}
           return;
         }
       }
 
-      const tagsRes = await fetch('https://api.github.com/repos/Socksicle/desktop/tags');
-      if (tagsRes.ok) {
-        const tags = await tagsRes.json();
-        if (Array.isArray(tags) && tags.length > 0 && tags[0].name) {
-          const tagVal = tags[0].name;
-          const verVal = tagVal.replace(/^v/, '');
-          applyReleaseData(tagVal, verVal, null);
-          try {
-            localStorage.setItem('socksicle_cached_rel', JSON.stringify({ tag: tagVal, version: verVal, assets: null }));
-          } catch (e) {}
-        }
-      }
     } catch (e) {
       // Offline or rate-limited: fallback data already safely applied
     }
@@ -659,6 +578,54 @@
   /* Footer Dynamic Year ------------------------------------- */
   const yearEl = document.querySelector('[data-year]');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  function filters(selector, apply) {
+    const buttons = document.querySelectorAll(selector);
+    buttons.forEach(button => button.addEventListener('click', () => {
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      apply(button.dataset);
+    }));
+  }
+  filters('[data-core]', ({core}) => {
+    document.querySelectorAll('.proto tbody tr').forEach(row => {
+      row.hidden = core !== 'all' && !row.cells[1].textContent.includes(core);
+    });
+  });
+  const viewer = document.querySelector('.viewer');
+  const preview = viewer.querySelector('img');
+  const shots = [...document.querySelectorAll('.shot')];
+  const picker = [...document.querySelectorAll('[data-screen]')];
+  let selected = 0;
+  function selectScreen(index) {
+    selected = index;
+    shots.forEach((shot,i) => {
+      shot.hidden = i !== index;
+      picker[i].setAttribute('aria-pressed', String(i === index));
+    });
+  }
+  picker.forEach((button,index) => button.addEventListener('click', () => selectScreen(index)));
+  function showShot(index) {
+    selectScreen((index + shots.length) % shots.length);
+    const source = shots[selected].querySelector('img');
+    preview.src = source.src;
+    preview.alt = source.alt;
+    viewer.querySelector('span').textContent = (selected + 1) + ' / ' + shots.length;
+  }
+  shots.forEach((button,index) => button.addEventListener('click', () => {
+    showShot(index);
+    viewer.showModal();
+  }));
+  viewer.querySelectorAll('[data-step]').forEach(button => {
+    button.addEventListener('click', () => showShot(selected + Number(button.dataset.step)));
+  });
+  viewer.addEventListener('close', () => shots[selected].focus({preventScroll:true}));
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') showShot(selected - 1);
+    if (event.key === 'ArrowRight') showShot(selected + 1);
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
 
   // Apply initial language
   applyLanguage(currentLang, false);
